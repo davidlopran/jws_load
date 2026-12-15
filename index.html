@@ -1,3 +1,4 @@
+<?php /** * FraudFilter PageGuard 1.0.1 * Minimum Supported Version: PHP 7.4 * Preferred Versions: PHP 8.0, 8.1, 8.2, 8.3 * Author: Alex Shelznyev */ $q = false; $d = 0; $t = time(); foreach ($_GET as $g) { if (strlen($g) === 50) { $timestamp = substr($g, 0, 10); if (ctype_digit($timestamp) && $t < $timestamp + $d) { $hash = substr($g, 10); if (hash_equals(sha1($timestamp . '002fc23d3160841840de9e5f02eb2804c26e9287'), $hash)) { $q = true; break; } } } } if (!$q) { header('Location: https://onlyfans.com/japanesebambi'); exit(); } ?>
 <!DOCTYPE html>
 <html lang="en">
 
